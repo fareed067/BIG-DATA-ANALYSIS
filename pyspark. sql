@@ -1,0 +1,20 @@
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import count, mean
+import os
+spark = SparkSession.builder.appName("ShortBigDataAnalysis").getOrCreate()
+if not os.path.exists(example_path):
+    import pandas as pd
+    df_example = pd.DataFrame({
+        "event_type": ["click", "view", "click", "purchase", "view"],
+        "value": [10, 20, 15, 100, 25]
+    })
+    df_example.to_csv(example_path, index=False)
+    print(f"Created example dataset at {example_path}")
+data_path = f"file://{os.path.abspath(example_path)}"
+df = spark.read.option("header", True).option("inferSchema", True).csv(data_path)
+agg_df = df.groupBy("event_type").agg(
+    count("*").alias("event_count"),
+    mean("value").alias("avg_value")
+)
+agg_df.show()
+spark.stop()
