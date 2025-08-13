@@ -11,5 +11,7 @@
 *DURATION* : 4 WEEEKS
 
 *MENTOR* : NEELA SANTOSH
-#output
-![Image](https://github.com/user-attachments/assets/13f0d9ad-34e7-4881-9616-97a3686a4c0e
+
+#output:
+
+![Image](https://github.com/user-attachments/assets/eb6761ae-e013-4064-a3a7-3e77c78083df)
